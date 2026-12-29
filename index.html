@@ -413,6 +413,14 @@ footer{color:#8A99B8!important}
 .qa-rep{background:#EEF3FF!important;border-color:#DCE6F7!important}
 .title{color:#17213D}
 </style>
+<style>
+.fg-petalnav .hub{background:#7C3AED!important}
+.fg-petalnav .petal{background:rgba(167,139,250,.92)!important}
+.fg-petalnav .readout{right:150px!important;bottom:64px!important}
+#ctrlBar{background:#fff!important}
+#pfOut{background:#F2F6FF!important;color:#1F3A8A!important;border-color:#C9D6F2!important}
+footer,.sub{color:#46557A!important}
+</style>
 </head>
 <body>
 <div id="examPicker">
@@ -1714,6 +1722,9 @@ setTimeout(function(){setOpen(false)},450)})});})();
 btn.addEventListener('click',function(){var still=root.getAttribute('data-still')==='true';root.setAttribute('data-still',String(!still));btn.textContent=still?'⏸':'▶';btn.setAttribute('aria-label',still?'Tạm dừng':'Tiếp tục')});
 var t0=Date.now();var iv=setInterval(function(){var g=document.getElementById('gridwrap');var ready=g&&g.children.length>0;
 if((ready&&Date.now()-t0>900)||Date.now()-t0>6000){clearInterval(iv);root.classList.add('hide');setTimeout(function(){root.remove()},500)}},250);})();
+</script>
+<script>
+['profileBtn','adminBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){var p=document.getElementById('bellPanel');if(p)p.style.display='none'})});
 </script>
 </body>
 </html>
