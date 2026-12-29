@@ -421,6 +421,21 @@ footer{color:#8A99B8!important}
 #pfOut{background:#F2F6FF!important;color:#1F3A8A!important;border-color:#C9D6F2!important}
 footer,.sub{color:#46557A!important}
 </style>
+<style>
+#ctrlBar{background:rgba(255,255,255,.96)!important;padding:14px 16px 14px!important}
+#search{height:54px;border-radius:18px!important;font-size:16.5px!important;padding:0 20px 0 52px!important;background:#F6F9FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%231F3A8A' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") no-repeat 17px center!important;border:1.5px solid #DCE6F7!important}
+#search::placeholder{color:#8A99B8}
+.tabs{display:flex;gap:6px;background:#EEF3FF;border:1px solid #DCE6F7;border-radius:20px;padding:6px;margin-top:12px!important}
+.tab{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:15px!important;padding:13px 8px!important;font-size:17px!important;color:#5B6B8C!important;transition:all .22s}
+.tab.active{color:#fff!important;box-shadow:0 8px 20px rgba(31,58,138,.22)!important}
+.tab[data-sec="bam-may"].active{background:linear-gradient(135deg,#3F8CFF,#1F3A8A)!important}
+.tab[data-sec="kinh-nghiem"].active{background:linear-gradient(135deg,#C05CFF,#6D3FD4)!important;box-shadow:0 8px 20px rgba(109,63,212,.25)!important}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px!important}
+.chip{padding:9px 16px!important;border-radius:99px!important;font-size:14.5px!important;font-weight:600;background:#fff!important;border:1.5px solid #DCE6F7!important;color:#46557A!important;transition:all .18s}
+.chip:hover{border-color:#3F8CFF!important;color:#1F3A8A!important;transform:translateY(-1px)}
+.chip.active{background:#1F3A8A!important;color:#fff!important;border-color:#1F3A8A!important;box-shadow:0 6px 16px rgba(31,58,138,.25)}
+@media(max-width:640px){.tab{font-size:15px!important;padding:12px 4px!important}.chip{padding:8px 13px!important;font-size:13.5px!important}}
+</style>
 </head>
 <body>
 <div id="examPicker">
@@ -506,10 +521,10 @@ footer,.sub{color:#46557A!important}
 <div id="ctrlBar"><div class="wrap">
   <div id="ctrlStrip"><span id="ctrlSummary"></span><button id="ctrlToggle" title="Mở / đóng mục chọn">⌄</button></div>
   <div id="ctrlPanel">
-    <input id="search" type="search" placeholder="🔍 Tìm bài số mấy? Gõ vào đây nè…">
+    <input id="search" type="search" placeholder="Tìm bài số mấy? Gõ vào đây nè…">
     <div class="tabs">
-      <div class="tab active" data-sec="bam-may">⌨️ Bấm máy 🎯</div>
-      <div class="tab" data-sec="kinh-nghiem">🧠 Kinh nghiệm làm bài 🚀</div>
+      <div class="tab active" data-sec="bam-may">⌨ Bấm máy</div>
+      <div class="tab" data-sec="kinh-nghiem">🧠 Kinh nghiệm làm bài</div>
     </div>
     <div class="chips">
       <div class="chip active" data-f="all">📚 Tất cả</div>
