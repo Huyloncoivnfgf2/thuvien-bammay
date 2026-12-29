@@ -363,6 +363,23 @@ footer{color:#8A99B8!important}
 @keyframes ShopHeaderDrop{from{opacity:0;transform:perspective(320px) rotateX(-50deg) translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.fg-shopheader section{animation:none}.fg-shopheader button,.fg-shopheader button svg{transition:none}}
 </style>
+<style>
+.fg-petalnav{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;font:500 14px Inter,system-ui,sans-serif}
+.fg-petalnav *{box-sizing:border-box}
+.fg-petalnav .fan{position:relative;width:70px;height:70px}
+.fg-petalnav button{position:absolute;bottom:0;left:0;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;transition:background .22s,transform .55s cubic-bezier(.24,1.4,.23,1),opacity .4s}
+.fg-petalnav .hub{background:#251235;color:#fff;z-index:2;box-shadow:0 12px 28px #37104769}
+.fg-petalnav .hub svg{transition:transform .45s}
+.fg-petalnav .hub[aria-expanded=true] svg{transform:rotate(135deg)}
+.fg-petalnav .petal{background:rgba(75,32,134,.88);border:1px solid #ffffff7a;color:#fff;backdrop-filter:blur(14px);box-shadow:inset 0 3px 6px #fff5,0 10px 18px #50114a30;opacity:0;transform:scale(.32);pointer-events:none}
+.fg-petalnav.open .petal{opacity:1;pointer-events:auto}
+.fg-petalnav .petal[aria-pressed=true]{background:#fff2c3;color:#51234a}
+.fg-petalnav button:focus-visible{outline:2px solid #669dff;outline-offset:2px}
+.fg-petalnav .readout{position:absolute;right:76px;bottom:12px;white-space:nowrap;background:radial-gradient(at 0 90%,#ff9757,transparent 60%),radial-gradient(at top right,#fe77ca,transparent 64%),#4b2086;color:#fff;border-radius:14px;padding:8px 13px;opacity:0;transform:translateY(8px);transition:.48s;pointer-events:none}
+.fg-petalnav.open .readout{opacity:1;transform:none}
+.fg-petalnav .tiny{display:block;font:600 10px ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+@media (prefers-reduced-motion:reduce){.fg-petalnav button,.fg-petalnav .readout{transition:none}}
+</style>
 </head>
 <body>
 <div id="examPicker">
@@ -1657,6 +1674,20 @@ function refresh(){var n=learned().length;lbl.textContent='Giỏ bài đã học
 btn.addEventListener('click',function(){var open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));sec.hidden=open;
 if(!open){var items=learned();sec.innerHTML=items.length?items.slice(0,30).map(function(k){return '<div>Bài '+k.replace(/[^0-9a-zA-Z-]/g,' ')+'</div>'}).join(''):'<div>Giỏ trống — chưa tick bài nào đã học.</div>'}});
 setInterval(refresh,1500);refresh();})();
+</script>
+<div class="fg-petalnav" id="petalNav"><div class="fan"><div class="readout"><small class="tiny">Petal Nav</small><strong id="petalRead">Chọn công cụ</strong></div><button class="hub" id="petalHub" aria-expanded="false" aria-label="Mở quạt thao tác"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="petal" data-tool="0" aria-label="Tìm bài" aria-pressed="false">🔍</button><button class="petal" data-tool="1" aria-label="Tất cả" aria-pressed="false">📚</button><button class="petal" data-tool="2" aria-label="Chưa học" aria-pressed="false">🌱</button><button class="petal" data-tool="3" aria-label="Đã học" aria-pressed="false">✅</button><button class="petal" data-tool="4" aria-label="Lên đầu" aria-pressed="false">⬆️</button></div></div>
+<script>
+(function(){var root=document.getElementById('petalNav'),hub=document.getElementById('petalHub'),read=document.getElementById('petalRead'),petals=[].slice.call(root.querySelectorAll('.petal')),names=['Tìm bài','Tất cả','Chưa học','Đã học','Lên đầu'];
+function setOpen(o){root.classList.toggle('open',o);hub.setAttribute('aria-expanded',String(o));
+petals.forEach(function(b,i){var a=Math.PI*(0.08+0.21*i);b.style.transitionDelay=((o?i:4-i)*34)+'ms';
+b.style.transform=o?('translate('+(-Math.cos(a)*118)+'px,'+(-Math.sin(a)*118)+'px)'):'scale(.32)'})}
+hub.addEventListener('click',function(){setOpen(!root.classList.contains('open'))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+petals.forEach(function(b,i){b.addEventListener('click',function(){petals.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');read.textContent=names[i];
+if(i===0){var s=document.getElementById('search');if(s){s.scrollIntoView({behavior:'smooth',block:'center'});s.focus()}}
+else if(i===4){window.scrollTo({top:0,behavior:'smooth'})}
+else{var f=['all','todo','done'][i-1];var chip=document.querySelector('.chip[data-f="'+f+'"]');if(chip)chip.click()}
+setTimeout(function(){setOpen(false)},450)})});})();
 </script>
 </body>
 </html>
