@@ -1681,7 +1681,7 @@ function maybeSplash(){
 <script>
 (function(){var root=document.getElementById('petalNav'),hub=document.getElementById('petalHub'),read=document.getElementById('petalRead'),petals=[].slice.call(root.querySelectorAll('.petal')),names=['Tìm bài','Tất cả','Chưa học','Đã học','Lên đầu'];
 function setOpen(o){root.classList.toggle('open',o);hub.setAttribute('aria-expanded',String(o));
-petals.forEach(function(b,i){var a=Math.PI*(0.08+0.21*i);b.style.transitionDelay=((o?i:4-i)*34)+'ms';
+petals.forEach(function(b,i){var a=Math.PI*(0.02+0.115*i);b.style.transitionDelay=((o?i:4-i)*34)+'ms';
 b.style.transform=o?('translate('+(-Math.cos(a)*118)+'px,'+(-Math.sin(a)*118)+'px)'):'scale(.32)'})}
 hub.addEventListener('click',function(){setOpen(!root.classList.contains('open'))});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
